@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>바로 구매 | 마당서점</title>
+    <link rel="stylesheet" href="./style.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+    <script defer src="./config.js"></script>
+    <script defer src="./app.js"></script>
+</head>
+<body data-page="buy-now">
+    <header class="masthead">
+        <div class="container header-layout">
+            <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true"><span></span></span>마당서점</a>
+            <nav aria-label="주 메뉴">
+                <a href="./index.html">홈</a>
+                <a href="./cart.html">장바구니</a>
+                <a href="./orders.html">주문 내역</a>
+                <a href="./login.html" data-guest>로그인</a>
+                <a href="./signup.html" data-guest>회원가입</a>
+            </nav>
+            <div id="member" class="header-member" hidden>
+                <span id="member-email"></span>
+                <button id="sign-out" type="button">로그아웃</button>
+            </div>
+        </div>
+    </header>
+    <main class="container">
+        <p id="session-status" role="status"></p>
+        <h1>바로 구매</h1>
+        <p id="page-status" role="status"></p>
+        <div class="commerce-layout">
+            <section class="commerce-items" aria-labelledby="items-heading">
+                <h2 id="items-heading">구매 도서</h2>
+                <ul id="cart-list" class="order-list"></ul>
+            </section>
+            <aside class="commerce-summary" aria-labelledby="summary-heading">
+                <h2 id="summary-heading">주문 요약</h2>
+                <div id="cart-total" class="cart-total"></div>
+                <div class="summary-actions">
+                    <button id="checkout-button" type="button" disabled>모의 구매 확정</button>
+                    <a id="checkout-login" href="./login.html" hidden>로그인</a>
+                    <a id="checkout-orders" href="./orders.html" hidden>주문 내역 보기</a>
+                </div>
+            </aside>
+        </div>
+        <noscript>이 페이지를 사용하려면 자바스크립트를 활성화해 주세요.</noscript>
+    </main>
+</body>
+</html>

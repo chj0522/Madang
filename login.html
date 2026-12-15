@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>로그인 | 마당서점</title>
+    <link rel="stylesheet" href="./style.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+    <script defer src="./config.js"></script>
+    <script defer src="./app.js"></script>
+</head>
+<body data-page="login">
+    <header class="masthead">
+        <div class="container header-layout">
+            <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true"><span></span></span>마당서점</a>
+            <nav aria-label="주 메뉴">
+                <a href="./index.html">홈</a>
+                <a href="./cart.html">장바구니</a>
+                <a href="./orders.html">주문 내역</a>
+                <a href="./login.html" aria-current="page" data-guest>로그인</a>
+                <a href="./signup.html" data-guest>회원가입</a>
+            </nav>
+            <div id="member" class="header-member" hidden>
+                <span id="member-email"></span>
+                <button id="sign-out" type="button">로그아웃</button>
+            </div>
+        </div>
+    </header>
+    <main class="container">
+        <p id="session-status" role="status"></p>
+        <h1>로그인</h1>
+        <section class="account">
+            <form id="auth-form">
+                <div class="auth-fields">
+                    <div><label for="auth-email">이메일</label><input id="auth-email" type="email" autocomplete="username" required></div>
+                    <div><label for="auth-password">비밀번호</label><input id="auth-password" type="password" autocomplete="current-password" required></div>
+                </div>
+                <div class="auth-actions"><button type="submit" disabled>로그인</button><a id="alternate-auth" href="./signup.html">회원가입</a></div>
+            </form>
+            <p id="page-status" role="status"></p>
+        </section>
+        <noscript>이 페이지를 사용하려면 자바스크립트를 활성화해 주세요.</noscript>
+    </main>
+</body>
+</html>

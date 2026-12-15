@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>도서 목록 | 마당서점</title>
+    <link rel="stylesheet" href="./style.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+    <script defer src="./config.js"></script>
+    <script defer src="./app.js"></script>
+</head>
+<body data-page="home">
+    <header class="masthead">
+        <div class="container header-layout">
+            <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true"><span></span></span>마당서점</a>
+            <nav aria-label="주 메뉴">
+                <a href="./index.html" aria-current="page">홈</a>
+                <a href="./cart.html">장바구니</a>
+                <a href="./orders.html">주문 내역</a>
+                <a href="./login.html" data-guest>로그인</a>
+                <a href="./signup.html" data-guest>회원가입</a>
+            </nav>
+            <div id="member" class="header-member" hidden>
+                <span id="member-email"></span>
+                <button id="sign-out" type="button">로그아웃</button>
+            </div>
+        </div>
+    </header>
+    <main class="container">
+        <p id="session-status" role="status"></p>
+        <section class="store-hero" aria-labelledby="store-heading">
+            <div class="hero-content">
+                <h1 id="store-heading">다음 이야기를<br>만나는 곳</h1>
+                <p>마당서점에서 마음에 드는 책을 찾아보세요.</p>
+                <a class="button-link hero-action" href="#catalog">도서 둘러보기 <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <img src="./assets/cover-5.webp" alt="" width="418" height="627" fetchpriority="high">
+            </div>
+        </section>
+
+        <section id="catalog" aria-labelledby="catalog-heading">
+            <div class="catalog-header">
+                <h2 id="catalog-heading">전체 도서</h2>
+                <form id="book-search" role="search" aria-label="도서 제목 검색">
+                    <label class="visually-hidden" for="search-title">도서 제목</label>
+                    <div class="search-controls">
+                        <input id="search-title" type="search" placeholder="도서 제목을 입력하세요">
+                        <button type="submit">검색</button>
+                    </div>
+                </form>
+            </div>
+            <p id="book-status" role="status">도서를 불러오는 중입니다…</p>
+            <ul id="book-list" class="book-grid" aria-label="도서 검색 결과" aria-busy="true"></ul>
+        </section>
+        <noscript>이 페이지를 사용하려면 자바스크립트를 활성화해 주세요.</noscript>
+    </main>
+</body>
+</html>
